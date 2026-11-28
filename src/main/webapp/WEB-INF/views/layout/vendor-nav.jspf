@@ -1,0 +1,8 @@
+<nav class="subnav">
+    <a class="${activeTab == 'dashboard' ? 'active' : ''}" href="${ctx}/vendor/dashboard">Overview</a>
+    <a class="${activeTab == 'products' ? 'active' : ''}" href="${ctx}/vendor/products">My Products</a>
+    <a class="${activeTab == 'orders' ? 'active' : ''}" href="${ctx}/vendor/orders">Orders</a>
+    <a class="${activeTab == 'reviews' ? 'active' : ''}" href="${ctx}/vendor/reviews">Review Responses</a>
+    <a class="${activeTab == 'sales' ? 'active' : ''}" href="${ctx}/vendor/sales">Sales Reports</a>
+    <a class="${activeTab == 'profile' ? 'active' : ''}" href="${ctx}/vendor/profile">My Profile</a>
+</nav>

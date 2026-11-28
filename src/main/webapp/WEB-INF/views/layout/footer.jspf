@@ -1,0 +1,10 @@
+</main>
+
+<jsp:useBean id="nowDate" class="java.util.Date"/>
+<footer class="footer">
+    <p>© <fmt:formatDate value="${nowDate}" pattern="yyyy"/> <c:out value="${siteName}"/>
+       · Support: <c:out value="${settings.support_email}"/></p>
+</footer>
+
+</body>
+</html>

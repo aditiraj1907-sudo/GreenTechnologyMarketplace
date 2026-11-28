@@ -1,0 +1,38 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="siteName" value="${empty settings.site_name ? 'Green Technology Marketplace' : settings.site_name}"/>
+<c:set var="cur" value="${empty settings.currency_symbol ? '₹' : settings.currency_symbol}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${pageTitle}"/> - <c:out value="${siteName}"/></title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="nav-brand" href="${ctx}/home">🌿 <c:out value="${siteName}"/></a>
+    <nav class="nav-links">
+        <a href="${ctx}/home">Home</a>
+        <a href="${ctx}/products">Products</a>
+        <c:choose>
+            <c:when test="${empty sessionScope.userId}">
+                <a href="${ctx}/login">Login</a>
+                <a class="nav-cta" href="${ctx}/register">Create Account</a>
+            </c:when>
+            <c:otherwise>
+                <a href="${ctx}/${sessionScope.userRole}/dashboard">Dashboard</a>
+                <span class="nav-user">Hi, <c:out value="${sessionScope.userName}"/>
+                    (<c:out value="${sessionScope.userRole}"/>)</span>
+                <a class="nav-cta" href="${ctx}/logout">Logout</a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+</header>
+
+<main class="container">
+
+<c:if test="${not empty flashMsg}">
+    <div class="alert alert-${empty flashType ? 'info' : flashType}"><c:out value="${flashMsg}"/></div>
+</c:if>

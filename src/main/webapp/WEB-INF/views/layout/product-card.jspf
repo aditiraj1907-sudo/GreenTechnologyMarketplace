@@ -1,0 +1,43 @@
+<%-- Expects a loop variable named "product". Optional: wishlistIds (customers only). --%>
+<div class="product-card">
+    <p class="product-category"><c:out value="${product.category}"/></p>
+    <h2><a href="${ctx}/product?id=${product.id}"><c:out value="${product.name}"/></a></h2>
+    <p class="card-desc"><c:out value="${fn:length(product.description) > 110 ? fn:substring(product.description, 0, 110).concat('...') : product.description}"/></p>
+
+    <p class="rating">
+        <c:choose>
+            <c:when test="${product.reviewCount > 0}">
+                <span class="stars">★</span>
+                <fmt:formatNumber value="${product.avgRating}" minFractionDigits="1" maxFractionDigits="1"/>
+                <span class="muted">(${product.reviewCount})</span>
+            </c:when>
+            <c:otherwise><span class="muted">No reviews yet</span></c:otherwise>
+        </c:choose>
+    </p>
+
+    <p class="product-price"><c:out value="${cur}"/><fmt:formatNumber value="${product.price}" minFractionDigits="2" maxFractionDigits="2"/></p>
+
+    <p class="stock ${product.stock > 0 ? 'in' : 'out'}">
+        <c:choose>
+            <c:when test="${product.stock > 5}">In stock</c:when>
+            <c:when test="${product.stock > 0}">Only ${product.stock} left</c:when>
+            <c:otherwise>Out of stock</c:otherwise>
+        </c:choose>
+    </p>
+
+    <div class="card-actions">
+        <a class="btn btn-outline btn-small" href="${ctx}/product?id=${product.id}">Details</a>
+        <c:if test="${sessionScope.userRole == 'customer'}">
+            <c:if test="${product.stock > 0}">
+                <a class="buy-button" href="${ctx}/customer/checkout?productId=${product.id}">Buy Now</a>
+            </c:if>
+            <form action="${ctx}/customer/wishlist/${wishlistIds.contains(product.id) ? 'remove' : 'add'}" method="post" class="inline-form">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+                <input type="hidden" name="productId" value="${product.id}">
+                <input type="hidden" name="returnTo" value="${returnTo}">
+                <button type="submit" class="heart ${wishlistIds.contains(product.id) ? 'on' : ''}"
+                        title="${wishlistIds.contains(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}">♥</button>
+            </form>
+        </c:if>
+    </div>
+</div>
